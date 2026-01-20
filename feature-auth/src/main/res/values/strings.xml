@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="english">English</string>
+    <string name="marathi">मराठी</string>
+    <string name="welcome_title">Welcome to SmartBhishi</string>
+    <string name="welcome_sub_title">Your trusted community savings platform.</string>
+    <string name="txt_mobile_no">Mobile Number</string>
+    <string name="mobile_no_placeholder">+91 Enter your 10-digit number</string>
+    <string name="txt_request_otp">Request OTP</string>
+    <string name="txt_new_to_bhishi">New to Bhishi?</string>
+    <string name="txt_sign_up_new_group">Sign Up, Create New Group</string>
+    <string name="txt_tmc_dash">By continuing, you agree to our Terms of Service and Privacy Policy.</string>
+    <string name="txt_create_bhishi_group">Create Bhishi Group</string>
+    <string name="txt_setup_bhishi_group">Set up your Bhishi Group</string>
+    <string name="txt_setup_bhishi_group_desc">Enter the details below to start your savings journey.</string>
+    <string name="group_name">Group Name</string>
+    <string name="group_name_placeholder">Enter a name for your group</string>
+    <string name="group_address">Group Address</string>
+    <string name="group_address_placeholder">Group Address</string>
+    <string name="group_start_date">Group Start Date</string>
+    <string name="admin_name">Admin name</string>
+    <string name="admin_name_placeholder">Enter admin name</string>
+    <string name="admin_mobile_no">Admin Mobile No</string>
+
+</resources>
