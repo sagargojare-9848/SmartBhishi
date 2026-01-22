@@ -22,3 +22,7 @@ val DarkSkyBlue = Color(0xFF1193D4)
 val LightGray = Color(0xFFD9E0E9)
 
 val DarkGreen = Color(0xFF1E8449)
+
+val PureWhite = Color(0xFFFFFFFF)
+
+val DarkGray = Color(0xFF6B7280)

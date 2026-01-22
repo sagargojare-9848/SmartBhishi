@@ -45,6 +45,7 @@ import com.sbg.smartbhishi.ui.theme.LightSkyBlue
 fun PreLogin(onCreateGroupClick: () -> Unit) {
 
     var mobile by remember { mutableStateOf("") }
+    var showOtpSheet by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -110,7 +111,7 @@ fun PreLogin(onCreateGroupClick: () -> Unit) {
 
             text = stringResource(R.string.txt_request_otp),
             onClick = {
-                mobile = "8888984800"
+                showOtpSheet = true
             }
         )
 
@@ -159,6 +160,12 @@ fun PreLogin(onCreateGroupClick: () -> Unit) {
             color = Color.LightGray,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 24.dp)
+        )
+    }
+
+    if (showOtpSheet) {
+        OTPBottomSheetDemoWrapper(
+            onDismiss = { showOtpSheet = false }
         )
     }
 

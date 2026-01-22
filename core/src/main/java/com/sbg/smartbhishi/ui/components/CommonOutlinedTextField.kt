@@ -31,11 +31,11 @@ fun CommonOutlinedTextField(
         Text(
             text = title,
             modifier = Modifier.fillMaxWidth(),
-            fontSize = 14.sp,
+            fontSize = 12.sp,
             fontWeight = FontWeight.Medium
         )
 
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(1.dp))
 
         OutlinedTextField(
             value = value,
@@ -44,10 +44,11 @@ fun CommonOutlinedTextField(
                     onValueChange(it)
                 }
             },
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().height(52.dp),
             placeholder = {
                 Text(
                     text = placeholder,
+                    fontSize = 14.sp,
                     color = placeholderColor,
                 )
             },

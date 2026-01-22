@@ -1,14 +1,12 @@
-package com.sbg.feature_auth.presentation.screen
+package com.sbg.feature_auth.presentation.screen.Group
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
@@ -32,42 +30,43 @@ import com.sbg.feature_auth.R
 import com.sbg.smartbhishi.ui.components.CommonOutlinedTextField
 import com.sbg.smartbhishi.ui.components.CommonOutlinedTextFieldLarge
 import com.sbg.smartbhishi.ui.components.CommonPrimaryButton
-import com.sbg.smartbhishi.ui.components.CommonTopBar
-import com.sbg.smartbhishi.ui.theme.DarkGreen
+import com.sbg.smartbhishi.ui.screen.BaseScreen
 import com.sbg.smartbhishi.ui.theme.DarkSBGrayGray
 import com.sbg.smartbhishi.ui.theme.LightMidSBGrayGray
 import com.sbg.smartbhishi.ui.theme.LightSkyBlue
 
 
 @Composable
-fun CreateBhishiGroupScreen(onBack: () -> Unit) {
+fun CreateBhishiGroupScreen(
+    onBack: () -> Unit,
+    onNext: () -> Unit
+) {
     var groupName by remember { mutableStateOf("") }
     var groupAddress by remember { mutableStateOf("") }
     var groupStartDate by remember { mutableStateOf("") }
     var adminName by remember { mutableStateOf("") }
     var adminMobile by remember { mutableStateOf("") }
+    var isLoading by remember { mutableStateOf(false) }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(LightMidSBGrayGray)
-            .padding(top = 32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+    BaseScreen(
+        title = stringResource(R.string.txt_create_bhishi_group),
+        showTopBar = true,
+        showBackButton = true,
+        backgroundColor = LightMidSBGrayGray,
+        onBackClick = onBack,
+        isLoading = isLoading
     ) {
-
-        CommonTopBar(
-            title = stringResource(R.string.txt_create_bhishi_group),
-            showBack = true,
-            onBackClick = {}
-        )
 
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            contentPadding = PaddingValues(
+                top = 32.dp,
+                bottom = 32.dp
+            )
         ) {
-
-            item { Spacer(modifier = Modifier.height(28.dp)) }
 
             item {
                 Box(
@@ -79,116 +78,88 @@ fun CreateBhishiGroupScreen(onBack: () -> Unit) {
                 ) {
                     Image(
                         painter = painterResource(com.sbg.core.R.drawable.ic_group),
-                        contentDescription = stringResource(R.string.txt_create_bhishi_group),
+                        contentDescription = null,
                         modifier = Modifier.size(30.dp)
                     )
                 }
             }
 
-            item { Spacer(modifier = Modifier.height(24.dp)) }
-
             item {
                 Text(
                     text = stringResource(R.string.txt_setup_bhishi_group),
                     fontSize = 24.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.Black
+                    fontWeight = FontWeight.Bold
                 )
             }
-
-            item { Spacer(modifier = Modifier.height(6.dp)) }
 
             item {
                 Text(
                     text = stringResource(R.string.txt_setup_bhishi_group_desc),
                     fontSize = 14.sp,
                     color = Color(0xFF6B7280),
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(horizontal = 24.dp)
+                    textAlign = TextAlign.Center
                 )
             }
-
-            item { Spacer(modifier = Modifier.height(6.dp)) }
 
             item {
                 CommonOutlinedTextField(
                     title = stringResource(R.string.group_name),
                     value = groupName,
-                    onValueChange = { groupName = it},
+                    onValueChange = { groupName = it },
                     placeholder = stringResource(R.string.group_name_placeholder),
-                    placeholderColor = DarkSBGrayGray,
-                    modifier = Modifier.padding(horizontal = 24.dp)
+                    placeholderColor = DarkSBGrayGray
                 )
             }
-
-            item { Spacer(modifier = Modifier.height(8.dp)) }
 
             item {
                 CommonOutlinedTextFieldLarge(
                     title = stringResource(R.string.group_address),
                     value = groupAddress,
-                    onValueChange = {groupAddress = it },
+                    onValueChange = { groupAddress = it },
                     placeholder = stringResource(R.string.group_address_placeholder),
-                    placeholderColor = DarkSBGrayGray,
-                    modifier = Modifier.padding(horizontal = 24.dp)
+                    placeholderColor = DarkSBGrayGray
                 )
             }
-
-            item { Spacer(modifier = Modifier.height(8.dp)) }
 
             item {
                 CommonOutlinedTextField(
                     title = stringResource(R.string.group_start_date),
                     value = groupStartDate,
-                    onValueChange = {groupStartDate = it },
+                    onValueChange = { groupStartDate = it },
                     placeholder = "mm/dd/yyyy",
-                    placeholderColor = DarkSBGrayGray,
-                    modifier = Modifier.padding(horizontal = 24.dp)
+                    placeholderColor = DarkSBGrayGray
                 )
             }
-
-            item { Spacer(modifier = Modifier.height(8.dp)) }
 
             item {
                 CommonOutlinedTextField(
                     title = stringResource(R.string.admin_name),
                     value = adminName,
-                    onValueChange = {adminName = it },
+                    onValueChange = { adminName = it },
                     placeholder = stringResource(R.string.admin_name_placeholder),
-                    placeholderColor = DarkSBGrayGray,
-                    modifier = Modifier.padding(horizontal = 24.dp)
+                    placeholderColor = DarkSBGrayGray
                 )
             }
-
-            item { Spacer(modifier = Modifier.height(8.dp)) }
 
             item {
                 CommonOutlinedTextField(
                     title = stringResource(R.string.admin_mobile_no),
                     value = adminMobile,
-                    onValueChange = {adminMobile = it },
+                    onValueChange = { adminMobile = it },
                     placeholder = stringResource(R.string.admin_mobile_no),
                     placeholderColor = DarkSBGrayGray,
                     maxLength = 10,
-                    isNumber = true,
-                    modifier = Modifier.padding(horizontal = 24.dp)
+                    isNumber = true
                 )
             }
-
-            item { Spacer(modifier = Modifier.height(24.dp)) }
 
             item {
                 CommonPrimaryButton(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp),
+                    modifier = Modifier.fillMaxWidth(),
                     text = stringResource(R.string.txt_create_bhishi_group),
-                    onClick = { }
+                    onClick = onNext
                 )
             }
-
-            item { Spacer(modifier = Modifier.height(32.dp)) }
-
         }
     }
 }

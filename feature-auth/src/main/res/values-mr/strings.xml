@@ -21,4 +21,17 @@
     <string name="admin_name">प्रशासकाचे नाव (एडमिन)</string>
     <string name="admin_name_placeholder">एडमिनचे नाव प्रविष्ट करा</string>
     <string name="admin_mobile_no">प्रशासकाचा (एडमिन) मोबाइल क्रमांक</string>
+    <string name="add_group_members">गटामध्ये सदस्य जोडा</string>
+    <string name="title_add_members">"%1$s" मध्ये सदस्य जोडा</string>
+    <string name="subtitle_add_member_hint">पुढे सुरू ठेवण्यासाठी किमान एक सदस्य जोडा.</string>
+    <string name="label_member_name">सदस्याचे नाव</string>
+    <string name="hint_member_full_name">सदस्याचे पूर्ण नाव टाका</string>
+    <string name="label_mobile_number">मोबाइल नंबर</string>
+    <string name="hint_mobile_number">१०-अंकी मोबाइल नंबर टाका</string>
+    <string name="label_email_optional">ईमेल (ऐच्छिक)</string>
+    <string name="hint_email">सदस्याचा ईमेल पत्ता टाका</string>
+    <string name="btn_add_member">+ सदस्य जोडा</string>
+    <string name="label_member_list">सदस्य यादी (%1$d)</string>
+
+
 </resources>

@@ -21,5 +21,15 @@
     <string name="admin_name">Admin name</string>
     <string name="admin_name_placeholder">Enter admin name</string>
     <string name="admin_mobile_no">Admin Mobile No</string>
-
+    <string name="add_group_members">Add Group Members</string>
+    <string name="title_add_members">Add Members to "%1$s"</string>
+    <string name="subtitle_add_member_hint">Add at least one member to continue.</string>
+    <string name="label_member_name">Member Name</string>
+    <string name="hint_member_full_name">Enter member\'s full name</string>
+    <string name="label_mobile_number">Mobile Number</string>
+    <string name="hint_mobile_number">Enter 10-digit mobile number</string>
+    <string name="label_email_optional">Email (Optional)</string>
+    <string name="hint_email">Enter member\'s email address</string>
+    <string name="btn_add_member">+ Add Member</string>
+    <string name="label_member_list">Member List (%1$d)</string>
 </resources>
